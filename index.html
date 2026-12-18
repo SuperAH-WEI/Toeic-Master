@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOEIC Master — 多益單字造句與通勤字卡練習網</title>
+  <title>TOEIC Master — Vocabulary, Sentence Practice & Flashcards</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,43 +70,43 @@
         </div>
         <div class="truncate">
           <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight truncate">TOEIC Master</h1>
-          <p id="syncStatusText" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">本機自動記憶中</p>
+          <p id="syncStatusText" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Local auto-save</p>
         </div>
       </div>
 
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
         <button data-nav="vocab" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="book-open" class="w-4 h-4"></i> 單字與造句
+          <i data-lucide="book-open" class="w-4 h-4"></i> Vocabulary
         </button>
         <button data-nav="flashcards" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="layers" class="w-4 h-4"></i> 通勤字卡
+          <i data-lucide="layers" class="w-4 h-4"></i> Flashcards
         </button>
         <button data-nav="quiz" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="zap" class="w-4 h-4"></i> 實戰測驗
+          <i data-lucide="zap" class="w-4 h-4"></i> Quiz
         </button>
         <button data-nav="stats" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 學習紀錄
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Progress
         </button>
       </nav>
 
       <!-- Right Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <!-- Accent Selector -->
-        <select id="accentSelect" title="發音口音（多益聽力多國口音）" class="text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          <option value="en-US">🇺🇸 美式</option>
-          <option value="en-GB">🇬🇧 英式</option>
-          <option value="en-AU">🇦🇺 澳式</option>
+        <select id="accentSelect" title="TTS Accent (TOEIC Listening Accents)" class="text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="en-US">🇺🇸 US</option>
+          <option value="en-GB">🇬🇧 UK</option>
+          <option value="en-AU">🇦🇺 AU</option>
         </select>
 
         <!-- Sync Button -->
         <button id="openSyncBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 border border-indigo-200/70 dark:border-indigo-800/60 transition">
           <i data-lucide="cloud" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">跨裝置同步</span>
+          <span class="hidden sm:inline">Cloud Sync</span>
         </button>
 
         <!-- Dark Mode Toggle -->
-        <button id="themeToggleBtn" title="切換深淺模式" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <button id="themeToggleBtn" title="Toggle Dark Mode" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
         </button>
@@ -123,20 +123,20 @@
           <i data-lucide="check-circle-2" class="w-5 h-5"></i>
         </div>
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">已掌握單字</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Mastered</p>
           <p id="statMastered" class="text-lg font-bold leading-tight">0 / 3815</p></div></div><div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
         <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
           <i data-lucide="pen-line" class="w-5 h-5"></i>
         </div>
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">已寫造句數</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sentences</p>
           <p id="statSentences" class="text-lg font-bold leading-tight">0 / 3815</p></div></div><div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
         <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
           <i data-lucide="flame" class="w-5 h-5"></i>
         </div>
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">連續學習</p>
-          <p id="statStreak" class="text-lg font-bold leading-tight">1 天</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Streak</p>
+          <p id="statStreak" class="text-lg font-bold leading-tight">1 day</p>
         </div>
       </div>
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
@@ -144,8 +144,8 @@
           <i data-lucide="target" class="w-5 h-5"></i>
         </div>
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">測驗正確率</p>
-          <p id="statAccuracy" class="text-lg font-bold leading-tight">尚無紀錄</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Quiz Accuracy</p>
+          <p id="statAccuracy" class="text-lg font-bold leading-tight">No data</p>
         </div>
       </div>
     </section>
@@ -157,45 +157,45 @@
         <div class="flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="searchInput" type="text" placeholder="搜尋單字、中文解釋、詞性變化..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="searchInput" type="text" placeholder="Search words, meanings, word forms..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div class="flex flex-wrap sm:flex-nowrap gap-2">
             <select id="categoryFilter" class="text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="all">全部分類</option>
-              <option value="商務管理">商務管理</option>
-              <option value="人事招募">人事招募</option>
-              <option value="財務會計">財務會計</option>
-              <option value="行銷銷售">行銷銷售</option>
-              <option value="會議溝通">會議溝通</option>
-              <option value="差旅物流">差旅物流</option>
-              <option value="合約法務">合約法務</option>
-              <option value="科技研發">科技研發</option>
-              <option value="客服零售">客服零售</option>
-              <option value="生產製造">生產製造</option>
-              <option value="職場口語與老派字">職場口語與老派字</option>
-              <option value="房地產與設施">房地產與設施</option>
-              <option value="醫療與保險">醫療與保險</option>
-              <option value="餐飲與活動">餐飲與活動</option>
-              <option value="環保與永續">環保與永續</option>
-              <option value="媒體與公關">媒體與公關</option>
-              <option value="高頻動詞精選">高頻動詞精選</option>
-              <option value="高頻修飾語">高頻修飾語</option>
-              <option value="教育與進修">教育與進修</option>
-              <option value="經濟與貿易">經濟與貿易</option>
+              <option value="all">All Topics</option>
+              <option value="商務管理">Management</option>
+              <option value="人事招募">HR & Hiring</option>
+              <option value="財務會計">Finance</option>
+              <option value="行銷銷售">Marketing & Sales</option>
+              <option value="會議溝通">Meetings</option>
+              <option value="差旅物流">Travel & Logistics</option>
+              <option value="合約法務">Contracts & Law</option>
+              <option value="科技研發">Tech & R&D</option>
+              <option value="客服零售">Retail & Support</option>
+              <option value="生產製造">Manufacturing</option>
+              <option value="職場口語與老派字">Slang & Archaic</option>
+              <option value="房地產與設施">Real Estate</option>
+              <option value="醫療與保險">Health & Insurance</option>
+              <option value="餐飲與活動">Dining & Events</option>
+              <option value="環保與永續">Sustainability</option>
+              <option value="媒體與公關">Media & PR</option>
+              <option value="高頻動詞精選">Key Verbs</option>
+              <option value="高頻修飾語">Key Modifiers</option>
+              <option value="教育與進修">Education</option>
+              <option value="經濟與貿易">Economy & Trade</option>
             </select>
             <select id="registerFilter" class="text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="all">全部語域</option>
-              <option value="formal">🎩 Formal 正式</option>
-              <option value="neutral">💬 Neutral 通用</option>
-              <option value="informal">🗣️ Informal 口語</option>
-              <option value="ancient">🏛️ Ancient 超古老</option>
+              <option value="all">All Registers</option>
+              <option value="formal">🎩 Formal</option>
+              <option value="neutral">💬 Neutral</option>
+              <option value="informal">🗣️ Informal</option>
+              <option value="ancient">🏛️ Archaic</option>
             </select>
             <select id="masteryFilter" class="text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="all">全部熟練度</option>
-              <option value="unfamiliar">🔴 不熟 / 待加強</option>
-              <option value="learning">🟡 模糊 / 練習中</option>
-              <option value="mastered">🟢 已掌握</option>
-              <option value="unpracticed">✍️ 造句未完成</option>
+              <option value="all">All Mastery</option>
+              <option value="unfamiliar">🔴 Unfamiliar</option>
+              <option value="learning">🟡 Learning</option>
+              <option value="mastered">🟢 Mastered</option>
+              <option value="unpracticed">✍️ Needs Practice</option>
             </select>
           </div>
         </div>
@@ -204,8 +204,8 @@
           <!-- Rendered by JS -->
         </div>
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span id="vocabCountText">顯示 3815 個單字</span>
-          <span class="hidden sm:inline">提示：點擊單字可展開完整詞性變化、3 個多益例句與 3 個造句練習欄位</span>
+          <span id="vocabCountText">Showing 7,726 words</span>
+          <span class="hidden sm:inline">Tip: Select a word to view forms, 3 TOEIC examples, and sentence practice.</span>
         </div>
       </div>
 
@@ -217,9 +217,9 @@
             <!-- Rendered by JS -->
           </div>
           <div id="wordPaginationBar" class="hidden flex items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs">
-            <button id="pagePrevBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold disabled:opacity-40 transition">上一頁</button>
-            <span id="pageInfoText" class="font-semibold text-slate-500 dark:text-slate-400">第 1 / 1 頁</span>
-            <button id="pageNextBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold disabled:opacity-40 transition">下一頁</button>
+            <button id="pagePrevBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold disabled:opacity-40 transition">Prev</button>
+            <span id="pageInfoText" class="font-semibold text-slate-500 dark:text-slate-400">Page 1 / 1</span>
+            <button id="pageNextBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold disabled:opacity-40 transition">Next</button>
           </div>
         </div>
 
@@ -236,42 +236,42 @@
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2 flex-wrap">
           <select id="fcCategorySelect" class="text-xs sm:text-sm font-medium rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="all">全部分類</option>
-            <option value="商務管理">商務管理</option>
-            <option value="人事招募">人事招募</option>
-            <option value="財務會計">財務會計</option>
-            <option value="行銷銷售">行銷銷售</option>
-            <option value="會議溝通">會議溝通</option>
-            <option value="差旅物流">差旅物流</option>
-            <option value="合約法務">合約法務</option>
-            <option value="科技研發">科技研發</option>
-            <option value="客服零售">客服零售</option>
-            <option value="生產製造">生產製造</option>
-            <option value="職場口語與老派字">職場口語與老派字</option>
-            <option value="房地產與設施">房地產與設施</option>
-            <option value="醫療與保險">醫療與保險</option>
-            <option value="餐飲與活動">餐飲與活動</option>
-            <option value="環保與永續">環保與永續</option>
-            <option value="媒體與公關">媒體與公關</option>
-            <option value="高頻動詞精選">高頻動詞精選</option>
-            <option value="高頻修飾語">高頻修飾語</option>
-            <option value="教育與進修">教育與進修</option>
-            <option value="經濟與貿易">經濟與貿易</option>
+            <option value="all">All Topics</option>
+            <option value="商務管理">Management</option>
+            <option value="人事招募">HR & Hiring</option>
+            <option value="財務會計">Finance</option>
+            <option value="行銷銷售">Marketing & Sales</option>
+            <option value="會議溝通">Meetings</option>
+            <option value="差旅物流">Travel & Logistics</option>
+            <option value="合約法務">Contracts & Law</option>
+            <option value="科技研發">Tech & R&D</option>
+            <option value="客服零售">Retail & Support</option>
+            <option value="生產製造">Manufacturing</option>
+            <option value="職場口語與老派字">Slang & Archaic</option>
+            <option value="房地產與設施">Real Estate</option>
+            <option value="醫療與保險">Health & Insurance</option>
+            <option value="餐飲與活動">Dining & Events</option>
+            <option value="環保與永續">Sustainability</option>
+            <option value="媒體與公關">Media & PR</option>
+            <option value="高頻動詞精選">Key Verbs</option>
+            <option value="高頻修飾語">Key Modifiers</option>
+            <option value="教育與進修">Education</option>
+            <option value="經濟與貿易">Economy & Trade</option>
           </select>
           <select id="fcFilterSelect" class="text-xs sm:text-sm font-medium rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="all">全部熟練度</option>
-            <option value="review">優先複習（不熟＋模糊）</option>
-            <option value="unfamiliar">只看「不熟」</option>
-            <option value="mastered">只看「已掌握」</option>
+            <option value="all">All Mastery</option>
+            <option value="review">Review Priority (Unfamiliar + Learning)</option>
+            <option value="unfamiliar">Unfamiliar Only</option>
+            <option value="mastered">Mastered Only</option>
           </select>
           <button id="fcShuffleBtn" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5 transition">
-            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> 隨機洗牌
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle
           </button>
         </div>
         <div class="flex items-center gap-2">
           <button id="fcAutoPlayBtn" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 flex items-center gap-1.5 transition">
             <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
-            <span id="fcAutoPlayLabel">通勤自動朗讀</span>
+            <span id="fcAutoPlayLabel">Auto-Play</span>
           </button>
           <span id="fcProgressText" class="text-xs font-bold text-slate-500 dark:text-slate-400 px-2">1 / 24</span>
         </div>
@@ -282,9 +282,9 @@
         <div class="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 mx-auto flex items-center justify-center">
           <i data-lucide="party-popper" class="w-7 h-7"></i>
         </div>
-        <h3 class="text-lg font-bold">這個篩選清單目前沒有單字！</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400">太棒了，試著切換到「全部單字」或去實戰測驗挑戰看看。</p>
-        <button id="fcResetFilterBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">切換回全部單字</button>
+        <h3 class="text-lg font-bold">No words match this filter!</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Great job! Try switching to "All Mastery" or take the Practice Quiz.</p>
+        <button id="fcResetFilterBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Show All Words</button>
       </div>
 
       <div id="fcStage" class="space-y-4">
@@ -293,14 +293,14 @@
             <!-- Front Side -->
             <div class="backface-hidden absolute inset-0 bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl shadow-md p-6 sm:p-8 flex flex-col justify-between">
               <div class="flex items-center justify-between gap-2">
-                <span id="fcFrontCategory" class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">商務管理</span>
+                <span id="fcFrontCategory" class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">Management</span>
                 <span id="fcFrontMasteryBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold"></span>
               </div>
 
               <div class="text-center space-y-4 my-auto py-4">
                 <div class="inline-flex flex-wrap items-center justify-center gap-2">
                   <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                    <span id="fcFrontPos">v. 動詞</span>
+                    <span id="fcFrontPos">v.</span>
                     <span>•</span>
                     <span id="fcFrontScore">TOEIC 730+</span>
                   </span>
@@ -311,13 +311,13 @@
 
                 <div class="pt-2 flex justify-center gap-3">
                   <button id="fcSpeakWordBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-2 shadow-sm transition">
-                    <i data-lucide="volume-2" class="w-4 h-4"></i> 唸出單字
+                    <i data-lucide="volume-2" class="w-4 h-4"></i> Pronounce
                   </button>
                 </div>
               </div>
 
               <div class="text-center text-xs text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1.5">
-                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> 點擊卡片或按空白鍵翻面看詞性變化與例句
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Click card or press Space to flip
               </div>
             </div>
 
@@ -353,7 +353,7 @@
                 </div>
               </div>
 
-              <div class="pt-3 text-center text-[11px] text-slate-400">點擊卡片翻回正面</div>
+              <div class="pt-3 text-center text-[11px] text-slate-400">Click card to flip back</div>
             </div>
           </div>
         </div>
@@ -361,29 +361,29 @@
         <!-- Mastery Rating Buttons (Thumb-friendly for commuting) -->
         <div class="grid grid-cols-3 gap-2.5">
           <button data-rate="unfamiliar" class="fc-rate-btn py-3 px-2 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 font-bold text-sm flex flex-col items-center gap-0.5 transition">
-            <span>🔴 不熟</span>
-            <span class="text-[11px] font-normal opacity-80">等等再出現</span>
+            <span>🔴 Unfamiliar</span>
+            <span class="text-[11px] font-normal opacity-80">Review again soon</span>
           </button>
           <button data-rate="learning" class="fc-rate-btn py-3 px-2 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900 font-bold text-sm flex flex-col items-center gap-0.5 transition">
-            <span>🟡 模糊</span>
-            <span class="text-[11px] font-normal opacity-80">需要複習</span>
+            <span>🟡 Learning</span>
+            <span class="text-[11px] font-normal opacity-80">Needs practice</span>
           </button>
           <button data-rate="mastered" class="fc-rate-btn py-3 px-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-bold text-sm flex flex-col items-center gap-0.5 transition">
-            <span>🟢 已掌握</span>
-            <span class="text-[11px] font-normal opacity-80">記起來了！</span>
+            <span>🟢 Mastered</span>
+            <span class="text-[11px] font-normal opacity-80">Got it!</span>
           </button>
         </div>
 
         <!-- Prev / Next Navigation -->
         <div class="flex items-center justify-between gap-3">
           <button id="fcPrevBtn" class="flex-1 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="chevron-left" class="w-4 h-4"></i> 上一張
+            <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
           </button>
           <button id="fcPracticeThisBtn" class="px-4 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900 text-sm font-semibold hover:bg-indigo-100 transition">
-            去造句練習
+            Practice Sentences
           </button>
           <button id="fcNextBtn" class="flex-1 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold flex items-center justify-center gap-1.5 transition">
-            下一張 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
@@ -394,12 +394,12 @@
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
           <div>
-            <h2 class="text-xl font-bold">多益實戰測驗</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">答錯的單字會自動標記為「不熟」，方便後續字卡加強！</p>
+            <h2 class="text-xl font-bold">TOEIC Practice Quiz</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Missed words are automatically marked as "Unfamiliar" for flashcard review.</p>
           </div>
           <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-            <button data-qmode="cloze" class="qmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Part 5 克漏字</button>
-            <button data-qmode="listening" class="qmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">聽音辨義</button>
+            <button data-qmode="cloze" class="qmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Part 5 Cloze</button>
+            <button data-qmode="listening" class="qmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Listening</button>
           </div>
         </div>
 
@@ -415,7 +415,7 @@
         <!-- Category Mastery Breakdown -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
           <h2 class="text-lg font-bold flex items-center gap-2">
-            <i data-lucide="pie-chart" class="w-5 h-5 text-indigo-600"></i> 各主題掌握進度
+            <i data-lucide="pie-chart" class="w-5 h-5 text-indigo-600"></i> Topic Mastery
           </h2>
           <div id="categoryProgressList" class="space-y-3.5">
             <!-- Rendered by JS -->
@@ -426,10 +426,10 @@
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4 flex flex-col">
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-bold flex items-center gap-2">
-              <i data-lucide="notebook-pen" class="w-5 h-5 text-emerald-600"></i> 我的造句筆記本
+              <i data-lucide="notebook-pen" class="w-5 h-5 text-emerald-600"></i> Sentence Notebook
             </h2>
             <button id="copyAllSentencesBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-              一鍵複製全部造句
+              Copy All Sentences
             </button>
           </div>
           <div id="mySentencesList" class="space-y-3 max-h-96 overflow-y-auto custom-scrollbar pr-1">
@@ -443,16 +443,16 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-4 gap-1">
     <button data-nav="vocab" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
-      <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i> 單字造句
+      <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i> Vocab
     </button>
     <button data-nav="flashcards" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
-      <i data-lucide="layers" class="w-5 h-5 mb-0.5"></i> 通勤字卡
+      <i data-lucide="layers" class="w-5 h-5 mb-0.5"></i> Flashcards
     </button>
     <button data-nav="quiz" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
-      <i data-lucide="zap" class="w-5 h-5 mb-0.5"></i> 測驗
+      <i data-lucide="zap" class="w-5 h-5 mb-0.5"></i> Quiz
     </button>
     <button data-nav="stats" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
-      <i data-lucide="bar-chart-3" class="w-5 h-5 mb-0.5"></i> 紀錄
+      <i data-lucide="bar-chart-3" class="w-5 h-5 mb-0.5"></i> Progress
     </button>
   </nav>
 
@@ -465,8 +465,8 @@
             <i data-lucide="cloud" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-lg font-bold">跨裝置記憶與同步中心</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">換手機或電腦都不怕進度重置</p>
+            <h3 class="text-lg font-bold">Cross-Device Cloud Sync</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Keep your progress synced across phone and desktop</p>
           </div>
         </div>
         <button id="closeSyncModalBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
@@ -478,24 +478,24 @@
       <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h4 class="text-sm font-bold flex items-center gap-1.5">
-            <i data-lucide="key-round" class="w-4 h-4 text-indigo-500"></i> 方式一：一鍵同步碼（免註冊、最快速）
+            <i data-lucide="key-round" class="w-4 h-4 text-indigo-500"></i> Option 1: Sync Code / JSON Backup
           </h4>
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400">複製同步碼傳到另一台裝置（例如用 LINE / Keep 傳給自己），貼上即可秒還原所有造句、熟練度與自訂單字。</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Copy your sync code to another device or export a JSON backup to restore your mastery and sentences instantly.</p>
         <div class="flex gap-2">
           <button id="copySyncCodeBtn" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> 複製本裝置同步碼
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Sync Code
           </button>
           <button id="downloadJsonBtn" class="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i> 匯出 JSON
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
           </button>
         </div>
         <div class="space-y-2 pt-1">
-          <textarea id="importSyncInput" rows="2" placeholder="在這裡貼上另一台裝置的同步碼，或直接上傳 JSON 檔..." class="w-full text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"></textarea>
+          <textarea id="importSyncInput" rows="2" placeholder="Paste a sync code from another device here..." class="w-full text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"></textarea>
           <div class="flex gap-2">
-            <button id="applySyncCodeBtn" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">套用同步碼還原進度</button>
+            <button id="applySyncCodeBtn" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Apply Sync Code</button>
             <label class="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold cursor-pointer transition flex items-center gap-1">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i> 匯入 JSON
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import JSON
               <input id="importJsonFile" type="file" accept=".json" class="hidden" />
             </label>
           </div>
@@ -506,26 +506,26 @@
       <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h4 class="text-sm font-bold flex items-center gap-1.5">
-            <i data-lucide="refresh-cw" class="w-4 h-4 text-sky-500"></i> 方式二：GitHub Gist 真雲端自動同步（免費）
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-sky-500"></i> Option 2: GitHub Gist Auto-Sync (Free)
           </h4>
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400">
-          綁定個人的 GitHub Token（僅需勾選 <code class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700">gist</code> 權限）後，手機與電腦打開本頁都會自動讀寫同一個私密雲端紀錄，完全不用手動複製！
+          Link your personal GitHub Token (only the <code class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700">gist</code> scope is needed) to automatically sync progress between phone and desktop.
         </p>
         <div class="space-y-2">
           <input id="gistTokenInput" type="password" placeholder="GitHub Personal Access Token (ghp_...)" class="w-full text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-          <input id="gistIdInput" type="text" placeholder="Gist ID（首次留空，按下「上傳至雲端」會自動建立）" class="w-full text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <input id="gistIdInput" type="text" placeholder="Gist ID (leave blank first time; auto-created on Push)" class="w-full text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
           <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
-            <span class="text-xs font-medium text-slate-700 dark:text-slate-200">⚡ 開啟全自動同步（開啟自動拉取、修改後自動上傳）</span>
+            <span class="text-xs font-medium text-slate-700 dark:text-slate-200">⚡ Enable Auto-Sync (auto-pull on open, auto-push on edit)</span>
             <input id="gistAutoSyncToggle" type="checkbox" checked class="w-4 h-4 accent-sky-600 rounded cursor-pointer" />
           </label>
         </div>
         <div class="flex gap-2">
           <button id="gistPushBtn" class="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
-            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> 上傳至雲端
+            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Push to Cloud
           </button>
           <button id="gistPullBtn" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
-            <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> 從雲端下載
+            <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> Pull from Cloud
           </button>
         </div>
         <p id="gistFeedback" class="text-xs text-slate-500 dark:text-slate-400 hidden"></p>
@@ -535,7 +535,7 @@
 
   <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold items-center gap-2">
     <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
-    <span id="toastText">已儲存</span>
+    <span id="toastText">Saved</span>
   </div>
 
   <script>
@@ -553,6 +553,31 @@
 
     // ==================== STATE MANAGEMENT ====================
     const STORAGE_KEY = 'toeic_master_state_v1';
+
+    const CAT_LABELS = {
+      '商務管理': 'Management',
+      '人事招募': 'HR & Hiring',
+      '財務會計': 'Finance',
+      '行銷銷售': 'Marketing & Sales',
+      '會議溝通': 'Meetings',
+      '差旅物流': 'Travel & Logistics',
+      '合約法務': 'Contracts & Law',
+      '科技研發': 'Tech & R&D',
+      '客服零售': 'Retail & Support',
+      '生產製造': 'Manufacturing',
+      '職場口語與老派字': 'Slang & Archaic',
+      '房地產與設施': 'Real Estate',
+      '醫療與保險': 'Health & Insurance',
+      '餐飲與活動': 'Dining & Events',
+      '環保與永續': 'Sustainability',
+      '媒體與公關': 'Media & PR',
+      '高頻動詞精選': 'Key Verbs',
+      '高頻修飾語': 'Key Modifiers',
+      '教育與進修': 'Education',
+      '經濟與貿易': 'Economy & Trade'
+    };
+    function getCatLabel(cat) { return CAT_LABELS[cat] || cat; }
+    function getPosLabel(pos) { return String(pos || '').split(/\s+/)[0] || pos; }
 
     function getTodayStr() {
       const d = new Date();
@@ -646,7 +671,7 @@
       }
       updateSyncStatusDisplay();
       renderProgressStrip();
-      if (!silent) showToast('已自動儲存學習進度');
+      if (!silent) showToast('Progress auto-saved');
       if (!skipAutoSync) scheduleAutoPush();
     }
 
@@ -701,7 +726,7 @@
     // ==================== AUDIO (TTS) ====================
     function speakText(text) {
       if (!('speechSynthesis' in window)) {
-        showToast('此瀏覽器不支援語音朗讀');
+        showToast('Speech synthesis is not supported in this browser');
         return;
       }
       try {
@@ -714,7 +739,7 @@
         if (match) utter.voice = match;
         window.speechSynthesis.speak(utter);
       } catch (e) {
-        showToast('語音播放發生錯誤');
+        showToast('Audio playback error');
       }
     }
 
@@ -766,12 +791,12 @@
 
     function getMasteryMeta(mastery) {
       if (mastery === 'mastered') {
-        return { label: '🟢 已掌握', cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900' };
+        return { label: '🟢 Mastered', cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900' };
       }
       if (mastery === 'learning') {
-        return { label: '🟡 模糊', cls: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-900' };
+        return { label: '🟡 Learning', cls: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-900' };
       }
-      return { label: '🔴 不熟', cls: 'bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-900' };
+      return { label: '🔴 Unfamiliar', cls: 'bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-900' };
     }
 
     function getRegisterMeta(reg) {
@@ -779,36 +804,36 @@
       if (r === 'formal') {
         return {
           key: 'formal',
-          label: '🎩 Formal 正式',
+          label: '🎩 Formal',
           short: 'Formal',
           cls: 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200 dark:border-blue-900',
-          desc: '正式商務與多益書面高頻用語，適合用於商業書信、報告與正式會議。'
+          desc: 'Formal business & TOEIC written register — ideal for reports, emails, and meetings.'
         };
       }
       if (r === 'informal') {
         return {
           key: 'informal',
-          label: '🗣️ Informal 口語',
+          label: '🗣️ Informal',
           short: 'Informal',
           cls: 'bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-900',
-          desc: '口語／非正式職場用語，適合同事聊天、日常對話或內部訊息，正式公文請慎用。'
+          desc: 'Casual / conversational workplace register — great for chats, avoid in formal documents.'
         };
       }
       if (r === 'ancient') {
         return {
           key: 'ancient',
-          label: '🏛️ Ancient 超古老',
+          label: '🏛️ Archaic',
           short: 'Ancient',
           cls: 'bg-purple-50 text-purple-800 dark:bg-purple-950/70 dark:text-purple-300 border border-purple-200 dark:border-purple-800',
-          desc: '老派或傳統法律古語，現代日常與一般職場幾乎沒人在用！看得懂即可，自己寫信建議換現代說法。'
+          desc: 'Archaic or traditional legal usage — rarely used in modern speech; recognize it, use modern equivalents when writing.'
         };
       }
       return {
         key: 'neutral',
-        label: '💬 Neutral 通用',
+        label: '💬 Neutral',
         short: 'Neutral',
         cls: 'bg-teal-50 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200 dark:border-teal-900',
-        desc: '中性通用字彙，口語對話與正式商務書信皆可自然使用。'
+        desc: 'Standard everyday & workplace register — natural in both speech and writing.'
       };
     }
 
@@ -847,13 +872,13 @@
     function updateSyncStatusDisplay() {
       const el = document.getElementById('syncStatusText');
       if (appState.settings.lastSyncedAt) {
-        const t = new Date(appState.settings.lastSyncedAt).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
-        const prefix = (appState.settings.autoSync !== false && appState.settings.gistToken && appState.settings.gistId) ? '⚡ 雲端已自動同步' : '雲端已同步';
+        const t = new Date(appState.settings.lastSyncedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        const prefix = (appState.settings.autoSync !== false && appState.settings.gistToken && appState.settings.gistId) ? '⚡ Auto-synced' : 'Cloud synced';
         el.textContent = `${prefix} (${t})`;
       } else if (appState.settings.gistToken && appState.settings.gistId && appState.settings.autoSync !== false) {
-        el.textContent = '⚡ 雲端自動同步已啟用';
+        el.textContent = '⚡ Auto-sync enabled';
       } else {
-        el.textContent = '本機自動記憶中 • 支援跨裝置同步';
+        el.textContent = 'Local auto-save • Cloud Sync ready';
       }
     }
 
@@ -910,12 +935,12 @@
 
       document.getElementById('statMastered').textContent = `${mastered} / ${words.length}`;
       document.getElementById('statSentences').textContent = `${written} / ${words.length * 3}`;
-      document.getElementById('statStreak').textContent = `${appState.streak.count || 1} 天`;
+      document.getElementById('statStreak').textContent = `${appState.streak.count || 1} ${(appState.streak.count || 1) === 1 ? 'day' : 'days'}`;
       if (appState.quizStats.total > 0) {
         const pct = Math.round((appState.quizStats.correct / appState.quizStats.total) * 100);
         document.getElementById('statAccuracy').textContent = `${pct}% (${appState.quizStats.correct}/${appState.quizStats.total})`;
       } else {
-        document.getElementById('statAccuracy').textContent = '尚無紀錄';
+        document.getElementById('statAccuracy').textContent = 'No data';
       }
     }
 
@@ -948,7 +973,7 @@
       if (!bar) return;
       const all = getAllWords();
       const counts = { all: all.length };
-      const order = ['all', '商務管理', '人事招募', '財務會計', '行銷銷售', '會議溝通', '差旅物流', '合約法務', '科技研發', '客服零售', '生產製造', '職場口語與老派字', '自訂單字'];
+      const order = ['all', '商務管理', '人事招募', '財務會計', '行銷銷售', '會議溝通', '差旅物流', '合約法務', '科技研發', '客服零售', '生產製造', '職場口語與老派字'];
       all.forEach(w => {
         counts[w.category] = (counts[w.category] || 0) + 1;
         if (w.category && !order.includes(w.category)) order.push(w.category);
@@ -958,9 +983,9 @@
         .filter(cat => cat === 'all' || counts[cat] > 0)
         .map(cat => {
           const active = categoryFilter === cat;
-          const label = cat === 'all' ? '全部主題' : cat;
+          const label = cat === 'all' ? 'All Topics' : getCatLabel(cat);
           return `
-            <button data-cat-pill="${escapeHtml(cat)}" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition border ${
+            <button data-cat-pill="${escapeHtml(getCatLabel(cat))}" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition border ${
               active
                 ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                 : 'bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
@@ -982,13 +1007,13 @@
     function renderVocabView() {
       renderCategoryPills();
       const filtered = getFilteredWords();
-      document.getElementById('vocabCountText').textContent = `顯示 ${filtered.length} 個單字（共 ${getAllWords().length} 字）`;
+      document.getElementById('vocabCountText').textContent = `Showing ${filtered.length.toLocaleString()} of ${getAllWords().length.toLocaleString()} words`;
 
       const listEl = document.getElementById('wordListContainer');
       if (filtered.length === 0) {
         listEl.innerHTML = `
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center text-sm text-slate-500">
-            找不到符合條件的單字，試著調整搜尋或篩選條件。
+            No matching words found. Try adjusting your search or filters.
           </div>`;
         document.getElementById('wordDetailContainer').innerHTML = '';
         return;
@@ -1006,7 +1031,7 @@
       const pagBar = document.getElementById('wordPaginationBar');
       if (totalPages > 1) {
         pagBar.classList.remove('hidden');
-        document.getElementById('pageInfoText').textContent = `第 ${currentPage} / ${totalPages} 頁`;
+        document.getElementById('pageInfoText').textContent = `Page ${currentPage} / ${totalPages}`;
         document.getElementById('pagePrevBtn').disabled = currentPage <= 1;
         document.getElementById('pageNextBtn').disabled = currentPage >= totalPages;
       } else {
@@ -1034,8 +1059,8 @@
               <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 pl-3.5">${escapeHtml(w.meaning)}</p>
             </div>
             <div class="flex flex-col items-end gap-1 shrink-0">
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">${escapeHtml(w.category)}</span>
-              <span class="text-[11px] font-semibold ${filledCount === 3 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">造句 ${filledCount}/3</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">${escapeHtml(getCatLabel(w.category))}</span>
+              <span class="text-[11px] font-semibold ${filledCount === 3 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">Practice ${filledCount}/3</span>
             </div>
           </button>
         `;
@@ -1062,19 +1087,19 @@
       const verbFormsHtml = word.verbForms && word.verbForms.length === 3 ? `
         <div class="bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-900/70 rounded-2xl p-4">
           <p class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-2 flex items-center gap-1.5">
-            <i data-lucide="git-branch" class="w-3.5 h-3.5"></i> 動詞三態（原形 / 過去式 / 過去分詞）
+            <i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Verb Forms (Base / Past / Past Participle)
           </p>
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-white dark:bg-slate-900 rounded-xl p-2 border border-indigo-100 dark:border-indigo-900/50">
-              <span class="block text-[10px] text-slate-400">原形 (V1)</span>
+              <span class="block text-[10px] text-slate-400">Base (V1)</span>
               <span class="font-bold text-sm text-slate-800 dark:text-slate-100">${escapeHtml(word.verbForms[0])}</span>
             </div>
             <div class="bg-white dark:bg-slate-900 rounded-xl p-2 border border-indigo-100 dark:border-indigo-900/50">
-              <span class="block text-[10px] text-slate-400">過去式 (V2)</span>
+              <span class="block text-[10px] text-slate-400">Past (V2)</span>
               <span class="font-bold text-sm text-slate-800 dark:text-slate-100">${escapeHtml(word.verbForms[1])}</span>
             </div>
             <div class="bg-white dark:bg-slate-900 rounded-xl p-2 border border-indigo-100 dark:border-indigo-900/50">
-              <span class="block text-[10px] text-slate-400">過去分詞 (V3)</span>
+              <span class="block text-[10px] text-slate-400">Past Participle (V3)</span>
               <span class="font-bold text-sm text-slate-800 dark:text-slate-100">${escapeHtml(word.verbForms[2])}</span>
             </div>
           </div>
@@ -1084,7 +1109,7 @@
       const familyHtml = word.wordFamily && word.wordFamily.length > 0 ? `
         <div class="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
           <p class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2.5 flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> 詞性家族（名詞 / 形容詞 / 副詞延伸）
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> Word Family
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${word.wordFamily.map(f => `
@@ -1094,7 +1119,7 @@
                   <span class="font-bold text-sm">${escapeHtml(f.word)}</span>
                   <span class="text-xs text-slate-500 dark:text-slate-400 ml-1.5">${escapeHtml(f.meaning)}</span>
                 </div>
-                <button data-speak-text="${escapeHtml(f.word)}" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-800 transition shrink-0" title="朗讀">
+                <button data-speak-text="${escapeHtml(f.word)}" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-800 transition shrink-0" title="Listen">
                   <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
@@ -1112,7 +1137,7 @@
             </div>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 pl-7">${escapeHtml(ex.zh)}</p>
           </div>
-          <button data-speak-text="${escapeHtml(ex.en)}" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-slate-800 transition shrink-0" title="聽例句發音">
+          <button data-speak-text="${escapeHtml(ex.en)}" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-slate-800 transition shrink-0" title="Listen">
             <i data-lucide="volume-2" class="w-4 h-4"></i>
           </button>
         </div>
@@ -1125,19 +1150,19 @@
         return `
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs">
-              <label for="practiceInput_${idx}" class="font-semibold text-slate-700 dark:text-slate-300">造句練習欄位 ${idx + 1}</label>
+              <label for="practiceInput_${idx}" class="font-semibold text-slate-700 dark:text-slate-300">Sentence ${idx + 1}</label>
               <div class="flex items-center gap-2">
                 <span id="practiceBadge_${idx}" class="text-[11px] font-semibold ${
                   !hasText ? 'text-slate-400' : usedWord ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
                 }">
-                  ${!hasText ? '尚未填寫' : usedWord ? '✓ 已套用目標字彙' : '提醒：句子中尚未偵測到該單字'}
+                  ${!hasText ? 'Empty' : usedWord ? '✓ Target word used' : 'Hint: Target word not detected yet'}
                 </span>
-                <button type="button" data-speak-input="${idx}" class="text-slate-400 hover:text-indigo-600 transition" title="朗讀你寫的句子">
+                <button type="button" data-speak-input="${idx}" class="text-slate-400 hover:text-indigo-600 transition" title="Listen to your sentence">
                   <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
             </div>
-            <textarea id="practiceInput_${idx}" data-practice-idx="${idx}" rows="2" placeholder="試著用 ${escapeHtml(word.word)} 或其詞性變化造一個職場／多益例句（自動儲存）..." class="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">${escapeHtml(val)}</textarea>
+            <textarea id="practiceInput_${idx}" data-practice-idx="${idx}" rows="2" placeholder="Write a TOEIC or workplace sentence using ${escapeHtml(word.word)} (auto-saved)..." class="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">${escapeHtml(val)}</textarea>
           </div>
         `;
       }).join('');
@@ -1148,14 +1173,14 @@
           <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">${escapeHtml(word.category)}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(word.pos)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">${escapeHtml(getCatLabel(word.category))}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(getPosLabel(word.pos))}</span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300">TOEIC ${escapeHtml(word.toeicScore || '730+')}</span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${getRegisterMeta(word.register).cls}">${getRegisterMeta(word.register).label}</span>
               </div>
               <div class="flex items-center gap-3 flex-wrap">
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">${escapeHtml(word.word)}</h2>
-                <button data-speak-text="${escapeHtml(word.word)}" class="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition" title="唸出單字">
+                <button data-speak-text="${escapeHtml(word.word)}" class="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition" title="Listen">
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -1167,12 +1192,12 @@
 
             <!-- Mastery Selector -->
             <div class="flex flex-col items-start sm:items-end gap-1.5">
-              <span class="text-[11px] font-semibold text-slate-400">熟練度標記</span>
+              <span class="text-[11px] font-semibold text-slate-400">Mastery</span>
               <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
                 ${[
-                  { k: 'unfamiliar', label: '🔴 不熟' },
-                  { k: 'learning', label: '🟡 模糊' },
-                  { k: 'mastered', label: '🟢 已掌握' }
+                  { k: 'unfamiliar', label: '🔴 Unfamiliar' },
+                  { k: 'learning', label: '🟡 Learning' },
+                  { k: 'mastered', label: '🟢 Mastered' }
                 ].map(item => `
                   <button data-set-mastery="${item.k}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${
                     p.mastery === item.k
@@ -1186,7 +1211,7 @@
 
           <!-- Register Usage Guidance -->
           <div class="rounded-2xl px-4 py-3 text-xs flex items-start gap-2.5 ${getRegisterMeta(word.register).cls}">
-            <span class="font-bold shrink-0">語域提示：</span>
+            <span class="font-bold shrink-0">Register Note:</span>
             <span>${escapeHtml(word.registerNote || getRegisterMeta(word.register).desc)}</span>
           </div>
 
@@ -1199,7 +1224,7 @@
           <!-- 3 Reference Examples -->
           <div class="space-y-3">
             <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-              <i data-lucide="message-square-quote" class="w-4 h-4 text-indigo-500"></i> 多益高頻參考例句（共 ${word.examples.length} 句）
+              <i data-lucide="message-square-quote" class="w-4 h-4 text-indigo-500"></i> TOEIC Example Sentences (${word.examples.length})
             </h3>
             <div class="space-y-2.5">
               ${examplesHtml}
@@ -1210,9 +1235,9 @@
           <div class="bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/60 rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <h3 class="text-sm font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-                <i data-lucide="pen-tool" class="w-4 h-4"></i> 我的造句實戰區（輸入即自動記憶）
+                <i data-lucide="pen-tool" class="w-4 h-4"></i> Sentence Practice (Auto-saved)
               </h3>
-              <span class="text-[11px] text-emerald-700/80 dark:text-emerald-400/80">支援自動偵測單字與詞性變化</span>
+              <span class="text-[11px] text-emerald-700/80 dark:text-emerald-400/80">Auto-detects target word & inflections</span>
             </div>
             <div class="space-y-3.5">
               ${practiceInputsHtml}
@@ -1233,7 +1258,7 @@
           prog.updatedAt = Date.now();
           saveState(true);
           renderVocabView();
-          showToast('已更新單字熟練度');
+          showToast('Mastery updated');
         });
       });
 
@@ -1251,13 +1276,13 @@
           const used = checkSentenceUsesWord(ta.value, word);
           if (!hasText) {
             badge.className = 'text-[11px] font-semibold text-slate-400';
-            badge.textContent = '尚未填寫';
+            badge.textContent = 'Empty';
           } else if (used) {
             badge.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
-            badge.textContent = '✓ 已套用目標字彙';
+            badge.textContent = '✓ Target word used';
           } else {
             badge.className = 'text-[11px] font-semibold text-amber-600 dark:text-amber-400';
-            badge.textContent = '提醒：句子中尚未偵測到該單字';
+            badge.textContent = 'Hint: Target word not detected yet';
           }
 
           // Update left list count pill
@@ -1266,7 +1291,7 @@
           if (listBtn) {
             const countSpan = listBtn.querySelector('span:last-child');
             if (countSpan) {
-              countSpan.textContent = `造句 ${filled}/3`;
+              countSpan.textContent = `Practice ${filled}/3`;
               countSpan.className = `text-[11px] font-semibold ${filled === 3 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`;
             }
           }
@@ -1278,7 +1303,7 @@
           const idx = Number(btn.dataset.speakInput);
           const val = (document.getElementById(`practiceInput_${idx}`)?.value || '').trim();
           if (!val) {
-            showToast('請先輸入造句再朗讀');
+            showToast('Write a sentence first to listen');
             return;
           }
           speakText(val);
@@ -1332,11 +1357,11 @@
       document.getElementById('flashcardInner').classList.toggle('rotate-y-180', fcFlipped);
 
       // Front
-      document.getElementById('fcFrontCategory').textContent = w.category;
+      document.getElementById('fcFrontCategory').textContent = getCatLabel(w.category);
       const badgeEl = document.getElementById('fcFrontMasteryBadge');
       badgeEl.textContent = mMeta.label;
       badgeEl.className = `px-2.5 py-1 rounded-full text-xs font-semibold ${mMeta.cls}`;
-      document.getElementById('fcFrontPos').textContent = w.pos;
+      document.getElementById('fcFrontPos').textContent = getPosLabel(w.pos);
       document.getElementById('fcFrontScore').textContent = `TOEIC ${w.toeicScore || '730+'}`;
       const rMeta = getRegisterMeta(w.register);
       const fcRegBadge = document.getElementById('fcFrontRegisterBadge');
@@ -1352,13 +1377,13 @@
 
       const familyParts = [];
       if (w.verbForms && w.verbForms.length === 3) {
-        familyParts.push(`<div><span class="font-bold text-indigo-600 dark:text-indigo-400">動詞三態：</span>${escapeHtml(w.verbForms.join(' / '))}</div>`);
+        familyParts.push(`<div><span class="font-bold text-indigo-600 dark:text-indigo-400">Verb Forms: </span>${escapeHtml(w.verbForms.join(' / '))}</div>`);
       }
       if (w.wordFamily && w.wordFamily.length > 0) {
         const items = w.wordFamily.map(f => `<span class="font-semibold">${escapeHtml(f.pos)} ${escapeHtml(f.word)}</span> (${escapeHtml(f.meaning)})`).join('、');
-        familyParts.push(`<div><span class="font-bold text-slate-600 dark:text-slate-300">詞性延伸：</span>${items}</div>`);
+        familyParts.push(`<div><span class="font-bold text-slate-600 dark:text-slate-300">Word Family: </span>${items}</div>`);
       }
-      document.getElementById('fcBackFamily').innerHTML = familyParts.join('') || '<span class="text-slate-400">無額外詞性變化</span>';
+      document.getElementById('fcBackFamily').innerHTML = familyParts.join('') || '<span class="text-slate-400">No additional word forms</span>';
 
       document.getElementById('fcBackExamples').innerHTML = w.examples.map((ex, i) => `
         <div class="text-xs sm:text-sm border-l-2 border-indigo-400 pl-2.5 py-0.5">
@@ -1372,7 +1397,7 @@
       if (myFilled.length > 0) {
         userSentEl.classList.remove('hidden');
         userSentEl.innerHTML = `
-          <p class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">✍️ 你寫過的造句：</p>
+          <p class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">✍️ Your Practice Sentences:</p>
           ${myFilled.map(s => `<p class="text-xs text-slate-700 dark:text-slate-300">• ${escapeHtml(s)}</p>`).join('')}
         `;
       } else {
@@ -1384,7 +1409,7 @@
       fcAutoPlay = false;
       clearTimeout(fcAutoTimer);
       const label = document.getElementById('fcAutoPlayLabel');
-      if (label) label.textContent = '通勤自動朗讀';
+      if (label) label.textContent = 'Auto-Play';
     }
 
     function runAutoPlayStep() {
@@ -1439,20 +1464,19 @@
       const promptHtml = quizMode === 'cloze'
         ? `
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 space-y-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">TOEIC Part 5 語意填空</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">TOEIC Part 5 • Incomplete Sentences</span>
             <p class="text-base sm:text-lg font-medium leading-relaxed text-slate-900 dark:text-white">${escapeHtml(blanked)}</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">中文提示：${escapeHtml(ex.zh)}</p>
           </div>
         `
         : `
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 text-center space-y-3">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">多益聽力單字辨識</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">TOEIC Listening • Word Recognition</span>
             <div>
               <button id="quizSpeakBtn" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-sm transition">
-                <i data-lucide="volume-2" class="w-5 h-5"></i> 播放單字發音
+                <i data-lucide="volume-2" class="w-5 h-5"></i> Play Audio
               </button>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">聽發音，選出正確的單字與中文意思</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Listen and choose the matching word</p>
           </div>
         `;
 
@@ -1464,7 +1488,6 @@
               <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold flex items-center justify-center shrink-0">${['A', 'B', 'C', 'D'][idx]}</span>
               <div>
                 <div class="font-bold text-base">${escapeHtml(opt.word)}</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400">${quizMode === 'listening' ? escapeHtml(opt.meaning) : escapeHtml(opt.pos)}</div>
               </div>
             </button>
           `).join('')}
@@ -1472,7 +1495,7 @@
         <div id="quizFeedback" class="hidden rounded-2xl p-4 space-y-2"></div>
         <div class="flex justify-end">
           <button id="quizNextBtn" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition flex items-center gap-1.5">
-            下一題 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            Next Question <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
         </div>
       `;
@@ -1519,10 +1542,11 @@
 
           fb.innerHTML = `
             <p class="font-bold text-sm ${isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
-              ${isCorrect ? '🎉 答對了！' : `❌ 答錯了！正確答案是 ${escapeHtml(target.word)}（已自動加入「不熟」複習清單）`}
+              ${isCorrect ? '🎉 Correct!' : `❌ Incorrect! The answer is ${escapeHtml(target.word)} (added to Unfamiliar review list)`}
             </p>
-            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>${escapeHtml(target.word)}</strong> (${escapeHtml(target.pos)}) — ${escapeHtml(target.meaning)}</p>
-            <p class="text-xs text-slate-600 dark:text-slate-400">原句：${highlightWordInSentence(ex.en, target)}</p>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>${escapeHtml(target.word)}</strong> (${escapeHtml(getPosLabel(target.pos))}) — ${escapeHtml(target.meaning)}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Sentence: ${highlightWordInSentence(ex.en, target)}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Translation: ${escapeHtml(ex.zh)}</p>
           `;
 
           document.getElementById('quizNextBtn').classList.remove('hidden');
@@ -1555,8 +1579,8 @@
         return `
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
-              <span>${escapeHtml(cat)}</span>
-              <span class="text-slate-500 dark:text-slate-400">掌握 ${info.mastered}/${info.total} • 造句 ${info.sentences}/${info.total * 3}</span>
+              <span>${escapeHtml(getCatLabel(cat))}</span>
+              <span class="text-slate-500 dark:text-slate-400">Mastered ${info.mastered}/${info.total} • Sentences ${info.sentences}/${info.total * 3}</span>
             </div>
             <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
               <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
@@ -1576,15 +1600,15 @@
       if (entries.length === 0) {
         listEl.innerHTML = `
           <div class="text-center py-8 text-sm text-slate-400 space-y-2">
-            <p>目前還沒有撰寫任何造句。</p>
-            <p class="text-xs">到「單字與造句」分頁寫下你的第一個多益例句，這裡會自動幫你彙整成專屬筆記！</p>
+            <p>No practice sentences yet.</p>
+            <p class="text-xs">Write your first sentence in the Vocabulary tab and it will appear here automatically.</p>
           </div>`;
       } else {
         listEl.innerHTML = entries.map(e => `
           <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="font-bold text-sm text-indigo-600 dark:text-indigo-400">${escapeHtml(e.word.word)} <span class="text-xs font-normal text-slate-500">${escapeHtml(e.word.meaning)}</span></span>
-              <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${e.sentences.length}/3 句</span>
+              <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${e.sentences.length}/3 sentences</span>
             </div>
             ${e.sentences.map((s, i) => `<p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${i + 1}. ${escapeHtml(s)}</p>`).join('')}
           </div>
@@ -1632,7 +1656,7 @@
     }
 
     function mergeImportedState(data, smartMerge = true) {
-      if (!data || typeof data !== 'object') throw new Error('格式不正確');
+      if (!data || typeof data !== 'object') throw new Error('Invalid format');
       const def = createDefaultState();
       const mergedProgress = smartMerge
         ? mergeProgressSmart(appState.progress, data.progress)
@@ -1684,7 +1708,7 @@
       if (!token || !gistId || isAutoSyncing) return;
       isAutoSyncing = true;
       const el = document.getElementById('syncStatusText');
-      if (el) el.textContent = '雲端自動同步中...';
+      if (el) el.textContent = 'Auto-syncing...';
       const payload = buildSyncPayload();
       try {
         const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
@@ -1706,7 +1730,7 @@
         appState.settings.lastSyncedAt = Date.now();
         saveState(true, true);
       } catch (e) {
-        if (el) el.textContent = '本機已儲存（雲端自動同步暫時失敗）';
+        if (el) el.textContent = 'Saved locally (auto-sync failed)';
       } finally {
         isAutoSyncing = false;
       }
@@ -1720,7 +1744,7 @@
       if (!force && Date.now() - lastPullTime < 3000) return;
       lastPullTime = Date.now();
       const el = document.getElementById('syncStatusText');
-      if (el) el.textContent = '正在從雲端同步最新進度...';
+      if (el) el.textContent = 'Pulling latest progress...';
       try {
         const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}?_=${Date.now()}`, {
           cache: 'no-store',
@@ -1749,12 +1773,12 @@
       fb.classList.remove('hidden');
 
       if (!token) {
-        fb.textContent = '請先輸入 GitHub Personal Access Token（需勾選 gist 權限）。';
+        fb.textContent = 'Please enter your GitHub Personal Access Token (with gist scope).';
         fb.className = 'text-xs text-rose-600 dark:text-rose-400';
         return;
       }
 
-      fb.textContent = '正在上傳進度至 GitHub Gist...';
+      fb.textContent = 'Pushing progress to GitHub Gist...';
       fb.className = 'text-xs text-sky-600 dark:text-sky-400';
 
       // Exclude token & untouched default words from uploaded payload
@@ -1787,11 +1811,11 @@
         document.getElementById('gistIdInput').value = json.id;
         saveState(true);
 
-        fb.textContent = `上傳成功！你的 Gist ID 為：${json.id}（在另一台裝置填入相同 Token 與此 ID 即可同步）`;
+        fb.textContent = `Push successful! Your Gist ID is: ${json.id} (enter the same Token & ID on your other device)`;
         fb.className = 'text-xs text-emerald-600 dark:text-emerald-400 font-medium';
-        showToast('已成功同步至雲端 Gist');
+        showToast('Synced to GitHub Gist');
       } catch (err) {
-        fb.textContent = `上傳失敗（${err.message}）。請確認 Token 有效且具備 gist 權限。`;
+        fb.textContent = `Push failed (${err.message}). Check that your Token is valid with gist scope.`;
         fb.className = 'text-xs text-rose-600 dark:text-rose-400';
       }
     }
@@ -1803,12 +1827,12 @@
       fb.classList.remove('hidden');
 
       if (!token || !gistId) {
-        fb.textContent = '請輸入 GitHub Token 與 Gist ID 才能從雲端下載。';
+        fb.textContent = 'Please enter both GitHub Token and Gist ID to pull.';
         fb.className = 'text-xs text-rose-600 dark:text-rose-400';
         return;
       }
 
-      fb.textContent = '正在從雲端下載進度...';
+      fb.textContent = 'Pulling progress from GitHub Gist...';
       fb.className = 'text-xs text-sky-600 dark:text-sky-400';
 
       try {
@@ -1823,16 +1847,16 @@
         const json = await res.json();
         const file = json.files && json.files['toeic_master_sync.json'];
         const content = await readGistFileContent(file);
-        if (!content) throw new Error('找不到同步紀錄檔案');
+        if (!content) throw new Error('Sync file not found in Gist');
         const parsed = JSON.parse(content);
         parsed.settings = { ...(parsed.settings || {}), gistToken: token, gistId, lastSyncedAt: Date.now() };
         mergeImportedState(parsed);
 
-        fb.textContent = '雲端進度下載並還原成功！';
+        fb.textContent = 'Cloud progress restored successfully!';
         fb.className = 'text-xs text-emerald-600 dark:text-emerald-400 font-medium';
-        showToast('已從雲端還原最新進度');
+        showToast('Restored latest cloud progress');
       } catch (err) {
-        fb.textContent = `下載失敗（${err.message}）。請確認 Token 與 Gist ID 是否正確。`;
+        fb.textContent = `Pull failed (${err.message}). Check your Token and Gist ID.`;
         fb.className = 'text-xs text-rose-600 dark:text-rose-400';
       }
     }
@@ -1860,7 +1884,7 @@
       document.getElementById('accentSelect').addEventListener('change', (e) => {
         appState.settings.accent = e.target.value;
         saveState(true);
-        showToast(`已切換發音口音為 ${e.target.options[e.target.selectedIndex].text}`);
+        showToast(`Accent set to ${e.target.options[e.target.selectedIndex].text}`);
       });
 
       // Vocab filters
@@ -1920,18 +1944,18 @@
         buildFlashcardDeck(true);
         fcIndex = 0;
         renderFlashcard();
-        showToast('字卡已隨機洗牌');
+        showToast('Flashcards shuffled');
       });
       document.getElementById('fcAutoPlayBtn').addEventListener('click', () => {
         if (fcAutoPlay) {
           stopAutoPlay();
-          showToast('已停止自動朗讀');
+          showToast('Auto-play stopped');
         } else {
           if (fcDeck.length === 0) return;
           fcAutoPlay = true;
-          document.getElementById('fcAutoPlayLabel').textContent = '停止自動朗讀';
+          document.getElementById('fcAutoPlayLabel').textContent = 'Stop Auto-Play';
           runAutoPlayStep();
-          showToast('開始通勤自動朗讀模式');
+          showToast('Auto-play started');
         }
       });
       document.getElementById('flashcardWrapper').addEventListener('click', (e) => {
@@ -1980,7 +2004,7 @@
           p.mastery = btn.dataset.rate;
           p.updatedAt = Date.now();
           saveState(true);
-          showToast(`已標記「${w.word}」為${getMasteryMeta(p.mastery).label}`);
+          showToast(`Marked "${w.word}" as ${getMasteryMeta(p.mastery).label}`);
           fcIndex = (fcIndex + 1) % fcDeck.length;
           fcFlipped = false;
           renderFlashcard();
@@ -2024,10 +2048,10 @@
           }
         });
         if (!lines.length) {
-          showToast('目前還沒有造句可複製');
+          showToast('No sentences to copy yet');
           return;
         }
-        copyTextToClipboard(lines.join('\n')).then(() => showToast('已複製全部造句筆記'));
+        copyTextToClipboard(lines.join('\n')).then(() => showToast('Copied all practice sentences'));
       });
 
       // Sync Modal
@@ -2045,7 +2069,7 @@
         autoToggleEl.addEventListener('change', (e) => {
           appState.settings.autoSync = e.target.checked;
           saveState(true, true);
-          showToast(e.target.checked ? '已開啟 GitHub Gist 全自動同步' : '已暫停自動同步（仍可手動點擊上傳/下載）');
+          showToast(e.target.checked ? 'GitHub Gist Auto-Sync enabled' : 'Auto-Sync paused (manual Push/Pull still works)');
         });
       }
       document.getElementById('closeSyncModalBtn').addEventListener('click', () => syncModal.classList.add('hidden'));
@@ -2054,20 +2078,20 @@
       document.getElementById('copySyncCodeBtn').addEventListener('click', () => {
         const safePayload = buildSyncPayload();
         const code = encodeSyncCode(safePayload);
-        copyTextToClipboard(code).then(() => showToast('已複製同步碼！貼到另一台裝置即可還原'));
+        copyTextToClipboard(code).then(() => showToast('Sync code copied! Paste it on your other device'));
       });
 
       document.getElementById('applySyncCodeBtn').addEventListener('click', () => {
         const val = document.getElementById('importSyncInput').value.trim();
-        if (!val) { showToast('請先貼上同步碼'); return; }
+        if (!val) { showToast('Please paste a sync code first'); return; }
         try {
           const parsed = decodeSyncCode(val);
           mergeImportedState(parsed);
           document.getElementById('importSyncInput').value = '';
           syncModal.classList.add('hidden');
-          showToast('跨裝置進度還原成功！');
+          showToast('Progress restored successfully!');
         } catch (e) {
-          showToast('同步碼格式無效，請確認完整複製');
+          showToast('Invalid sync code format');
         }
       });
 
@@ -2080,7 +2104,7 @@
         a.download = `toeic-master-backup-${getTodayStr()}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast('已匯出 JSON 備份檔');
+        showToast('JSON backup exported');
       });
 
       document.getElementById('importJsonFile').addEventListener('change', (e) => {
@@ -2092,9 +2116,9 @@
             const parsed = JSON.parse(reader.result);
             mergeImportedState(parsed);
             syncModal.classList.add('hidden');
-            showToast('JSON 備份匯入成功！');
+            showToast('JSON backup imported!');
           } catch (err) {
-            showToast('無法解析 JSON 檔案');
+            showToast('Could not parse JSON file');
           }
         };
         reader.readAsText(file);
