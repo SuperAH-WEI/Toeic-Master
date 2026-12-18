@@ -640,7 +640,7 @@
     function saveState(silent = false, skipAutoSync = false) {
       updateStreak();
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, progress: getCompactProgress(appState.progress) }));
       } catch (e) {
         // Ignore quota / sandbox storage errors gracefully
       }
@@ -650,13 +650,37 @@
       if (!skipAutoSync) scheduleAutoPush();
     }
 
+    function getCompactProgress(progObj) {
+      const compact = {};
+      if (!progObj || typeof progObj !== 'object') return compact;
+      Object.keys(progObj).forEach(id => {
+        const p = progObj[id];
+        if (!p) return;
+        const hasSentence = Array.isArray(p.sentences) && p.sentences.some(s => s && s.trim().length > 0);
+        if (p.mastery !== 'unfamiliar' || hasSentence || (p.updatedAt && p.updatedAt > 0)) {
+          compact[id] = p;
+        }
+      });
+      return compact;
+    }
+
+    function buildSyncPayload() {
+      return {
+        customWords: appState.customWords || [],
+        progress: getCompactProgress(appState.progress),
+        quizStats: appState.quizStats,
+        streak: appState.streak,
+        settings: { ...appState.settings, gistToken: '', geminiApiKey: '' }
+      };
+    }
+
     function scheduleAutoPush() {
       if (appState.settings.autoSync === false) return;
       if (!appState.settings.gistToken || !appState.settings.gistId) return;
       clearTimeout(autoSyncTimer);
       autoSyncTimer = setTimeout(() => {
         silentPushToGist();
-      }, 3000);
+      }, 1200);
     }
 
     function getAllWords() {
@@ -1644,6 +1668,16 @@
       switchView(currentView);
     }
 
+    async function readGistFileContent(file) {
+      if (!file) return null;
+      if (file.truncated && file.raw_url) {
+        const rawRes = await fetch(file.raw_url, { cache: 'no-store' });
+        if (!rawRes.ok) throw new Error(`HTTP ${rawRes.status}`);
+        return await rawRes.text();
+      }
+      return file.content || null;
+    }
+
     async function silentPushToGist() {
       const token = appState.settings.gistToken;
       const gistId = appState.settings.gistId;
@@ -1651,13 +1685,11 @@
       isAutoSyncing = true;
       const el = document.getElementById('syncStatusText');
       if (el) el.textContent = '雲端自動同步中...';
-      const payload = {
-        ...appState,
-        settings: { ...appState.settings, gistToken: '', geminiApiKey: '' }
-      };
+      const payload = buildSyncPayload();
       try {
         const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
           method: 'PATCH',
+          cache: 'no-store',
           headers: {
             'Authorization': `Bearer ${token}`,
             'Accept': 'application/vnd.github+json',
@@ -1666,7 +1698,7 @@
           body: JSON.stringify({
             description: 'TOEIC Master Learning Progress Sync',
             files: {
-              'toeic_master_sync.json': { content: JSON.stringify(payload, null, 2) }
+              'toeic_master_sync.json': { content: JSON.stringify(payload) }
             }
           })
         });
@@ -1680,14 +1712,18 @@
       }
     }
 
-    async function silentPullFromGist() {
+    let lastPullTime = 0;
+    async function silentPullFromGist(force = false) {
       const token = appState.settings.gistToken;
       const gistId = appState.settings.gistId;
       if (!token || !gistId || appState.settings.autoSync === false) return;
+      if (!force && Date.now() - lastPullTime < 3000) return;
+      lastPullTime = Date.now();
       const el = document.getElementById('syncStatusText');
       if (el) el.textContent = '正在從雲端同步最新進度...';
       try {
-        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}?_=${Date.now()}`, {
+          cache: 'no-store',
           headers: {
             'Authorization': `Bearer ${token}`,
             'Accept': 'application/vnd.github+json'
@@ -1696,8 +1732,9 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         const file = json.files && json.files['toeic_master_sync.json'];
-        if (!file || !file.content) return;
-        const parsed = JSON.parse(file.content);
+        const content = await readGistFileContent(file);
+        if (!content) return;
+        const parsed = JSON.parse(content);
         parsed.settings = { ...(parsed.settings || {}), gistToken: token, gistId, lastSyncedAt: Date.now() };
         mergeImportedState(parsed, true);
       } catch (e) {
@@ -1720,11 +1757,8 @@
       fb.textContent = '正在上傳進度至 GitHub Gist...';
       fb.className = 'text-xs text-sky-600 dark:text-sky-400';
 
-      // Exclude token from uploaded payload for safety
-      const payload = {
-        ...appState,
-        settings: { ...appState.settings, gistToken: '', geminiApiKey: '' }
-      };
+      // Exclude token & untouched default words from uploaded payload
+      const payload = buildSyncPayload();
 
       const url = gistId ? `https://api.github.com/gists/${encodeURIComponent(gistId)}` : 'https://api.github.com/gists';
       const method = gistId ? 'PATCH' : 'POST';
@@ -1741,7 +1775,7 @@
             description: 'TOEIC Master Learning Progress Sync',
             public: false,
             files: {
-              'toeic_master_sync.json': { content: JSON.stringify(payload, null, 2) }
+              'toeic_master_sync.json': { content: JSON.stringify(payload) }
             }
           })
         });
@@ -1778,7 +1812,8 @@
       fb.className = 'text-xs text-sky-600 dark:text-sky-400';
 
       try {
-        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}?_=${Date.now()}`, {
+          cache: 'no-store',
           headers: {
             'Authorization': `Bearer ${token}`,
             'Accept': 'application/vnd.github+json'
@@ -1787,8 +1822,9 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         const file = json.files && json.files['toeic_master_sync.json'];
-        if (!file || !file.content) throw new Error('找不到同步紀錄檔案');
-        const parsed = JSON.parse(file.content);
+        const content = await readGistFileContent(file);
+        if (!content) throw new Error('找不到同步紀錄檔案');
+        const parsed = JSON.parse(content);
         parsed.settings = { ...(parsed.settings || {}), gistToken: token, gistId, lastSyncedAt: Date.now() };
         mergeImportedState(parsed);
 
@@ -2016,7 +2052,7 @@
       syncModal.addEventListener('click', (e) => { if (e.target === syncModal) syncModal.classList.add('hidden'); });
 
       document.getElementById('copySyncCodeBtn').addEventListener('click', () => {
-        const safePayload = { ...appState, settings: { ...appState.settings, gistToken: '', geminiApiKey: '' } };
+        const safePayload = buildSyncPayload();
         const code = encodeSyncCode(safePayload);
         copyTextToClipboard(code).then(() => showToast('已複製同步碼！貼到另一台裝置即可還原'));
       });
@@ -2036,7 +2072,7 @@
       });
 
       document.getElementById('downloadJsonBtn').addEventListener('click', () => {
-        const safePayload = { ...appState, settings: { ...appState.settings, gistToken: '', geminiApiKey: '' } };
+        const safePayload = buildSyncPayload();
         const blob = new Blob([JSON.stringify(safePayload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -2070,8 +2106,17 @@
 
       switchView('vocab');
       if (appState.settings.autoSync !== false && appState.settings.gistToken && appState.settings.gistId) {
-        silentPullFromGist();
+        silentPullFromGist(true);
       }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          silentPullFromGist();
+        } else if (autoSyncTimer) {
+          clearTimeout(autoSyncTimer);
+          autoSyncTimer = null;
+          silentPushToGist();
+        }
+      });
     }
 
     window.addEventListener('DOMContentLoaded', init);
